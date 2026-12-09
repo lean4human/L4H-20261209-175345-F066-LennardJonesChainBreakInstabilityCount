@@ -24,6 +24,30 @@
           "value": "仅凭长键个数就能把指数增长的线性模态数确定在两个相邻整数之间。特别地，存在两个或更多断键时，至少有一个增长模态。"
         }
       },
+      "review": {
+        "boundary_cases": "At k=1 the lower bound is zero. A bond at the inflection length and a zero eigenvalue are excluded by their strict tests. At k=m+1 the two inequalities and the m-element spectrum force U=m.",
+        "correspondence": {
+          "conclusion": "The same positive spectral cardinality occurs in both inequalities, with k−1 as its lower bound and k as its upper bound. Equation (9) identifies it with the pair count.",
+          "correspondence": "The paper labels free particles 1 through M. Lean uses Fin m and represents free displacement u_(n+1) at index n. For the real symmetric J, all Hermitian witnesses represent its spectrum with multiplicity.",
+          "definitions": "The Lean bond length, Lennard–Jones potential, inflection point, force and tridiagonal Jacobian match Sections II–III and the differentiation of equation (1).",
+          "hypotheses": "The target quantifies over m ≥ 1, d > 0, real displacements clamped at both ends, positive bond lengths, equilibrium at every free index, and exactly k ≥ 1 strictly broken bonds.",
+          "reviewer": "site-review-tQkb2GCxvYfOffpcaGKdxaFyo0kaUTk4YD-aiAxh6yk",
+          "scope": "The registered target is the full count conjecture for the stated one-dimensional nearest-neighbor chain. Branch selection, transition location, nonlinear evolution, competing interactions and higher dimensions remain separate.",
+          "source_statement": "The v2 abstract conjectures at least k−1 and at most k unstable eigenvalue pairs for a k-break solution. The frozen README explicitly quantifies over all equilibria of the stated clamped nearest-neighbor model."
+        },
+        "dependencies": "The model uses Mathlib finite indices, real derivatives, matrices and Hermitian eigenvalue indexing. Equation (9) supplies the paper-level spectral interpretation. The proof cites the fixed upstream result at its verified source location.",
+        "domains": "Natural numbers index sizes and counts. Displacements and reference spacing are real, all distances lie in the positive reals, and the spectrum is that of a real symmetric m-by-m force Jacobian.",
+        "evidence": {
+          "audit_sha256": "aed61f9fd2e09f19f629c75adba675570ffe1a69dc1073483f7fabc7a0d10f34",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a64501c391b01c3ac960cc448a268e977f5fed9aa2abe17d73d6e36021952362"
+        },
+        "nonvacuity": "Take m=1, d=2 and all displacements zero. Both lengths are 2, their forces cancel, and both bonds are strictly beyond the threshold. The real symmetric Jacobian admits a Hermitian witness.",
+        "preparer": "site-publication-9c24ef5ee924a29a2ac5800fbe37ab151c404a91",
+        "reviewer": "site-review-tQkb2GCxvYfOffpcaGKdxaFyo0kaUTk4YD-aiAxh6yk",
+        "source_sha256": "c2b297cc8d84eba7fd85a45b4ec67400461b29eef1ee7094a8675c3e8ef26757",
+        "target_digest": "47ec116e474f06023c896e148027d81a0cf968639684d5a1a13977856bab087b"
+      },
       "source": {
         "authors": [
           "A. S. Rodrigues",
@@ -36,7 +60,7 @@
         "revision": "9c24ef5ee924a29a2ac5800fbe37ab151c404a91",
         "sha256": "c2b297cc8d84eba7fd85a45b4ec67400461b29eef1ee7094a8675c3e8ef26757"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "47ec116e474f06023c896e148027d81a0cf968639684d5a1a13977856bab087b"
     }
   }
