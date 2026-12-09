@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-175345-F066-LennardJonesChainBreakInstabilityCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every equilibrium described below with exactly $k\\ge 1$ broken bonds, let $U$ be the number of strictly positive eigenvalues of the force Jacobian $J$, counted with multiplicity. Does the following bound hold?\n\n$$\nk-1\\le U\\le k\n$$\n\nIn the linearized dynamics, a positive eigenvalue $\\mu$ of $J$ gives the time exponents $\\lambda=\\pm\\sqrt{\\mu}$ in equation (9). Each occurrence of $\\mu>0$ contributes one unstable pair.",
+          "title": "Rodrigues–Kevrekidis–Dobson conjecture on unstable eigenvalue pairs in a clamped Lennard–Jones chain",
+          "value": "The number of long bonds determines the number of exponentially growing linear modes to within one. In particular, two or more breaks guarantee at least one growing mode."
+        },
+        "zh": {
+          "statement": "对满足下列条件且恰有 $k\\ge 1$ 个断键的任意平衡态，设 $U$ 为力的雅可比矩阵 $J$ 的严格正特征值个数，按重数计。下列不等式是否总成立？\n\n$$\nk-1\\le U\\le k\n$$\n\n在线性化动力学中，$J$ 的正特征值 $\\mu$ 通过式 (9) 给出时间指数 $\\lambda=\\pm\\sqrt{\\mu}$。每出现一次 $\\mu>0$，就贡献一对不稳定特征值。",
+          "title": "Rodrigues–Kevrekidis–Dobson 的固定端 Lennard–Jones 链不稳定特征值对计数猜想",
+          "value": "仅凭长键个数就能把指数增长的线性模态数确定在两个相邻整数之间。特别地，存在两个或更多断键时，至少有一个增长模态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. S. Rodrigues",
+          "P. G. Kevrekidis",
+          "M. Dobson"
+        ],
+        "locator": "Abstract, p. 1, penultimate sentence beginning “We thus conjecture that k break solutions”.",
+        "path": "README.md",
+        "prior_credit": "Rodrigues, Kevrekidis, and Dobson conjectured both bounds in the v2 abstract. Their Section III, Lemma 1 treats a stability change for one break, and Section IV.A reports numerical continuation for branches with up to five breaks. The cited fixed TrureTuring declaration proves both bounds for arbitrary chain size and break count under the stated hypotheses.",
+        "revision": "9c24ef5ee924a29a2ac5800fbe37ab151c404a91",
+        "sha256": "c2b297cc8d84eba7fd85a45b4ec67400461b29eef1ee7094a8675c3e8ef26757"
+      },
+      "state": "preparing",
+      "target_digest": "47ec116e474f06023c896e148027d81a0cf968639684d5a1a13977856bab087b"
+    }
+  }
 }
