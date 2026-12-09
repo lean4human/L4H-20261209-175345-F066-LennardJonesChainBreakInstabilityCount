@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take an integer $m\\ge 1$, a reference spacing $d>0$, and displacements $u_0,\\ldots,u_{m+1}\\in\\mathbb R$ with $u_0=u_{m+1}=0$. The $m+1$ bond lengths are $r_j=d+u_{j+1}-u_j>0$ for $0\\le j\\le m$. The nearest-neighbor potential is $\\phi(r)=r^{-12}-2r^{-6}$, with inflection point $r_\\ast=(13/7)^{1/6}$. A bond is broken if $r_j>r_\\ast$.",
+      "id": "clamped-chain-and-positive-bonds",
+      "lean_fragment": "  ∀ (m : ℕ), 1 ≤ m → ∀ (d : ℝ), 0 < d →\n    ∀ (u : Fin (m + 2) → ℝ), u 0 = 0 → u (Fin.last _) = 0 →\n      (∀ n, LennardJonesBreakCount.force d u n = 0) → (∀ j, 0 < LennardJonesBreakCount.bondLength d u j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The nearest-neighbor potential is $\\phi(r)=r^{-12}-2r^{-6}$, with inflection point $r_\\ast=(13/7)^{1/6}$.",
+      "id": "lennard-jones-potential-and-inflection",
+      "lean_fragment": "noncomputable def LennardJonesBreakCount.ljPotential (r : ℝ) : ℝ := r ^ (-12 : ℤ) - 2 * r ^ (-6 : ℤ)\n\nnoncomputable def LennardJonesBreakCount.inflectionPoint : ℝ := (13 / 7 : ℝ) ^ ((1 : ℝ) / 6)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Index the free particles by $0\\le n<m$, with $n$ representing displacement $u_{n+1}$. At equilibrium,\n$$\nF_n=\\phi'(r_{n+1})-\\phi'(r_n)=0\\qquad (0\\le n<m).\n$$",
+      "id": "force-balance",
+      "lean_fragment": "noncomputable def LennardJonesBreakCount.force {m : ℕ} (d : ℝ) (u : Fin (m + 2) → ℝ) (n : Fin m) : ℝ :=\n  deriv LennardJonesBreakCount.ljPotential (LennardJonesBreakCount.bondLength d u n.succ) -\n    deriv LennardJonesBreakCount.ljPotential (LennardJonesBreakCount.bondLength d u n.castSucc)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A bond is broken if $r_j>r_\\ast$.",
+      "id": "strict-broken-bond-count",
+      "lean_fragment": "        ∀ k : ℕ, 1 ≤ k →\n          (Finset.univ.filter (fun j =>\n            LennardJonesBreakCount.inflectionPoint < LennardJonesBreakCount.bondLength d u j)).card = k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $c_j=\\phi''(r_j)$. The real symmetric force Jacobian has diagonal entries $J_{n,n}=-c_n-c_{n+1}$ for $0\\le n<m$ and off-diagonal entries $J_{n,n+1}=J_{n+1,n}=c_{n+1}$ for $0\\le n<m-1$. All other entries are zero.",
+      "id": "force-jacobian",
+      "lean_fragment": "noncomputable def LennardJonesBreakCount.jacobian {m : ℕ} (d : ℝ) (u : Fin (m + 2) → ℝ) :\n    Matrix (Fin m) (Fin m) ℝ := fun n q =>\n  let c : Fin (m + 1) → ℝ := fun j =>\n    deriv (deriv LennardJonesBreakCount.ljPotential) (LennardJonesBreakCount.bondLength d u j)\n  if n = q then -c n.castSucc - c n.succ\n  else if (n : ℕ) + 1 = (q : ℕ) then c n.succ\n  else if (q : ℕ) + 1 = (n : ℕ) then c q.succ\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every equilibrium described below with exactly $k\\ge 1$ broken bonds, let $U$ be the number of strictly positive eigenvalues of the force Jacobian $J$, counted with multiplicity. Does the following bound hold?\n\n$$\nk-1\\le U\\le k\n$$\n\nIn the linearized dynamics, a positive eigenvalue $\\mu$ of $J$ gives the time exponents $\\lambda=\\pm\\sqrt{\\mu}$ in equation (9). Each occurrence of $\\mu>0$ contributes one unstable pair.",
+      "id": "positive-spectrum-and-two-bounds",
+      "lean_fragment": "            ∀ h : (LennardJonesBreakCount.jacobian d u).IsHermitian,\n              k - 1 ≤ (Finset.univ.filter (fun i => 0 < h.eigenvalues i)).card ∧\n                (Finset.univ.filter (fun i => 0 < h.eigenvalues i)).card ≤ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9c24ef5ee924a29a2ac5800fbe37ab151c404a91",
+  "reading": {
+    "en": {
+      "contribution": "The target states both spectral bounds for arbitrary chain size and equilibrium in the specified nearest-neighbor model. For each strictly positive Jacobian eigenvalue, equation (9) gives one real pair of time exponents, counted with multiplicity.",
+      "credit": "A. S. Rodrigues, P. G. Kevrekidis, and M. Dobson posed the conjecture in the 2018 v2 abstract and proved the one-break stability-change result in Section III. The cited fixed TrureTuring theorem supplies the formal proof of both general count bounds.",
+      "motivation": "The number of breaks constrains the number of exponentially growing linear modes in a clamped chain. The original paper observed this across numerically continued branches with two through five breaks.",
+      "statement": "For every equilibrium described below with exactly $k\\ge 1$ broken bonds, let $U$ be the number of strictly positive eigenvalues of the force Jacobian $J$, counted with multiplicity. Does the following bound hold?\n\n$$\nk-1\\le U\\le k\n$$\n\nIn the linearized dynamics, a positive eigenvalue $\\mu$ of $J$ gives the time exponents $\\lambda=\\pm\\sqrt{\\mu}$ in equation (9). Each occurrence of $\\mu>0$ contributes one unstable pair.",
+      "title": "Rodrigues–Kevrekidis–Dobson conjecture on unstable eigenvalue pairs in a clamped Lennard–Jones chain"
+    },
+    "zh": {
+      "contribution": "Lean 命题对指定的最近邻模型中任意链长和满足条件的平衡态给出正谱计数的上下界。由式 (9)，雅可比矩阵的每个严格正特征值对应一对实时间指数，按重数计。",
+      "credit": "A. S. Rodrigues、P. G. Kevrekidis 与 M. Dobson 在 2018 年 v2 摘要中提出此猜想，并在第三节证明单断键分支的稳定性变化。登记的 TrureTuring 固定声明给出一般计数上下界的形式化证明。",
+      "motivation": "断键数约束固定端链中指数增长线性模态的数量。原论文在含两个至五个断键的数值延拓分支中观察到这种规律。",
+      "statement": "对满足下列条件且恰有 $k\\ge 1$ 个断键的任意平衡态，设 $U$ 为力的雅可比矩阵 $J$ 的严格正特征值个数，按重数计。下列不等式是否总成立？\n\n$$\nk-1\\le U\\le k\n$$\n\n在线性化动力学中，$J$ 的正特征值 $\\mu$ 通过式 (9) 给出时间指数 $\\lambda=\\pm\\sqrt{\\mu}$。每出现一次 $\\mu>0$，就贡献一对不稳定特征值。",
+      "title": "Rodrigues–Kevrekidis–Dobson 的固定端 Lennard–Jones 链不稳定特征值对计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-175345-F066-LennardJonesChainBreakInstabilityCount",
+  "review_scope": {
+    "boundary_cases": "At k=1 the lower bound is zero. A bond at the inflection length and a zero eigenvalue are excluded by their strict tests. At k=m+1 the two inequalities and the m-element spectrum force U=m.",
+    "correspondence": {
+      "conclusion": "The same positive spectral cardinality occurs in both inequalities, with k−1 as its lower bound and k as its upper bound. Equation (9) identifies it with the pair count.",
+      "correspondence": "The paper labels free particles 1 through M. Lean uses Fin m and represents free displacement u_(n+1) at index n. For the real symmetric J, all Hermitian witnesses represent its spectrum with multiplicity.",
+      "definitions": "The Lean bond length, Lennard–Jones potential, inflection point, force and tridiagonal Jacobian match Sections II–III and the differentiation of equation (1).",
+      "hypotheses": "The target quantifies over m ≥ 1, d > 0, real displacements clamped at both ends, positive bond lengths, equilibrium at every free index, and exactly k ≥ 1 strictly broken bonds.",
+      "reviewer": "site-review-tQkb2GCxvYfOffpcaGKdxaFyo0kaUTk4YD-aiAxh6yk",
+      "scope": "The registered target is the full count conjecture for the stated one-dimensional nearest-neighbor chain. Branch selection, transition location, nonlinear evolution, competing interactions and higher dimensions remain separate.",
+      "source_statement": "The v2 abstract conjectures at least k−1 and at most k unstable eigenvalue pairs for a k-break solution. The frozen README explicitly quantifies over all equilibria of the stated clamped nearest-neighbor model."
+    },
+    "dependencies": "The model uses Mathlib finite indices, real derivatives, matrices and Hermitian eigenvalue indexing. Equation (9) supplies the paper-level spectral interpretation. The proof cites the fixed upstream result at its verified source location.",
+    "domains": "Natural numbers index sizes and counts. Displacements and reference spacing are real, all distances lie in the positive reals, and the spectrum is that of a real symmetric m-by-m force Jacobian.",
+    "nonvacuity": "Take m=1, d=2 and all displacements zero. Both lengths are 2, their forces cancel, and both bonds are strictly beyond the threshold. The real symmetric Jacobian admits a Hermitian witness.",
+    "preparer": "site-publication-9c24ef5ee924a29a2ac5800fbe37ab151c404a91",
+    "reviewer": "site-review-tQkb2GCxvYfOffpcaGKdxaFyo0kaUTk4YD-aiAxh6yk",
+    "source_sha256": "c2b297cc8d84eba7fd85a45b4ec67400461b29eef1ee7094a8675c3e8ef26757",
+    "target_digest": "47ec116e474f06023c896e148027d81a0cf968639684d5a1a13977856bab087b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. S. Rodrigues",
+      "P. G. Kevrekidis",
+      "M. Dobson"
+    ],
+    "locator": "Abstract, p. 1, penultimate sentence beginning “We thus conjecture that k break solutions”.",
+    "path": "README.md",
+    "prior_credit": "Rodrigues, Kevrekidis, and Dobson conjectured both bounds in the v2 abstract. Their Section III, Lemma 1 treats a stability change for one break, and Section IV.A reports numerical continuation for branches with up to five breaks. The cited fixed TrureTuring declaration proves both bounds for arbitrary chain size and break count under the stated hypotheses.",
+    "revision": "9c24ef5ee924a29a2ac5800fbe37ab151c404a91",
+    "sha256": "c2b297cc8d84eba7fd85a45b4ec67400461b29eef1ee7094a8675c3e8ef26757"
+  },
+  "source_digest": "c2b297cc8d84eba7fd85a45b4ec67400461b29eef1ee7094a8675c3e8ef26757",
+  "sources": {
+    "README.md": {
+      "sha256": "c2b297cc8d84eba7fd85a45b4ec67400461b29eef1ee7094a8675c3e8ef26757"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Matrix\n\n/-- The definitions follow the cited fixed TrureTuring declaration. -/\n\nnoncomputable def LennardJonesBreakCount.ljPotential (r : ℝ) : ℝ := r ^ (-12 : ℤ) - 2 * r ^ (-6 : ℤ)\n\nnoncomputable def LennardJonesBreakCount.inflectionPoint : ℝ := (13 / 7 : ℝ) ^ ((1 : ℝ) / 6)\n\nnoncomputable def LennardJonesBreakCount.bondLength {m : ℕ} (d : ℝ) (u : Fin (m + 2) → ℝ) (j : Fin (m + 1)) : ℝ :=\n  d + u j.succ - u j.castSucc\n\nnoncomputable def LennardJonesBreakCount.force {m : ℕ} (d : ℝ) (u : Fin (m + 2) → ℝ) (n : Fin m) : ℝ :=\n  deriv LennardJonesBreakCount.ljPotential (LennardJonesBreakCount.bondLength d u n.succ) -\n    deriv LennardJonesBreakCount.ljPotential (LennardJonesBreakCount.bondLength d u n.castSucc)\n\nnoncomputable def LennardJonesBreakCount.jacobian {m : ℕ} (d : ℝ) (u : Fin (m + 2) → ℝ) :\n    Matrix (Fin m) (Fin m) ℝ := fun n q =>\n  let c : Fin (m + 1) → ℝ := fun j =>\n    deriv (deriv LennardJonesBreakCount.ljPotential) (LennardJonesBreakCount.bondLength d u j)\n  if n = q then -c n.castSucc - c n.succ\n  else if (n : ℕ) + 1 = (q : ℕ) then c n.succ\n  else if (q : ℕ) + 1 = (n : ℕ) then c q.succ\n  else 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ), 1 ≤ m → ∀ (d : ℝ), 0 < d →\n    ∀ (u : Fin (m + 2) → ℝ), u 0 = 0 → u (Fin.last _) = 0 →\n      (∀ n, LennardJonesBreakCount.force d u n = 0) → (∀ j, 0 < LennardJonesBreakCount.bondLength d u j) →\n        ∀ k : ℕ, 1 ≤ k →\n          (Finset.univ.filter (fun j =>\n            LennardJonesBreakCount.inflectionPoint < LennardJonesBreakCount.bondLength d u j)).card = k →\n            ∀ h : (LennardJonesBreakCount.jacobian d u).IsHermitian,\n              k - 1 ≤ (Finset.univ.filter (fun i => 0 < h.eigenvalues i)).card ∧\n                (Finset.univ.filter (fun i => 0 < h.eigenvalues i)).card ≤ k\n",
+    "state": "preparing",
+    "target_digest": "47ec116e474f06023c896e148027d81a0cf968639684d5a1a13977856bab087b"
+  },
+  "target_id": "proposition"
+}

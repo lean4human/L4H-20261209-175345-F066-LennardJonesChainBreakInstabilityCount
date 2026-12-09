@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=1 there is one free displacement and exactly two bond lengths. The endpoint indices remain distinct.",
+      "clause": "clamped-chain-and-positive-bonds",
+      "conclusion": "The admissible objects are exactly the clamped, positive-length chains used as the domain of the conditional spectral bounds.",
+      "definitions": "At bond index j, castSucc and succ select neighboring displacements u_j and u_(j+1). Target lines 12–13 give their forward difference plus d.",
+      "dependencies": "Section II fixes the two ends and the M free oscillators. Its energy uses the same separations, and equation (11) follows by telescoping.",
+      "hypotheses": "The first and last displacements vanish, and every one of the m+1 bond lengths is positive. These are the clamped physical separations.",
+      "nonvacuity": "For m=1 and d=2, the zero displacement vector gives two strictly positive lengths and vanishing endpoint displacements.",
+      "quantifiers": "The statement ranges over every natural m ≥ 1, every real d > 0 and every real displacement vector with m+2 components.",
+      "scope_and_credit": "The model is that of Rodrigues, Kevrekidis and Dobson, v2 Section II, p. 3 and Section III, p. 5. The change to zero-based finite indexing preserves every bond.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold value is positive and finite. The curvature vanishes there and the strict break test excludes equality.",
+      "clause": "lennard-jones-potential-and-inflection",
+      "conclusion": "These definitions fix the potential used in the force and Jacobian and the exact comparison value used by the broken-bond filter.",
+      "definitions": "Equation (2) gives r raised to minus twelve minus twice r raised to minus six. The positive inflection point in equation (4) is the real sixth root of 13/7.",
+      "dependencies": "Equations (2) and (4) fix the scale of the nondimensional potential. The Lean integer powers and positive real power represent these formulas.",
+      "hypotheses": "The bond-length hypothesis keeps the reciprocal powers and their derivatives on the smooth positive domain.",
+      "nonvacuity": "A length of 2 is in the smooth domain and above the inflection length because 2 to the sixth power exceeds 13/7.",
+      "quantifiers": "The same real potential and the same inflection threshold are used at every positive bond length of every chain.",
+      "scope_and_credit": "The potential and threshold come from the authors’ model in v2 Section II, p. 4, equations (2) and (4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The end-adjacent free particles use the bonds to the fixed endpoints. When m=1 the only free particle still has both neighbors.",
+      "clause": "force-balance",
+      "conclusion": "Equality of the adjacent bond stresses selects equilibria before the target tests their number of broken bonds and their spectrum.",
+      "definitions": "Force is the derivative of the potential at the right bond minus its derivative at the left bond, in exactly the order of equation (1).",
+      "dependencies": "The force uses the real derivative of the potential and the two consecutive lengths defined at Target lines 12–13.",
+      "hypotheses": "Target line 31 sets every free-particle force to zero, which is the static reduction of equation (1) and agrees with equation (10).",
+      "nonvacuity": "A zero displacement vector gives equal lengths on both sides of every free particle and satisfies force balance identically.",
+      "quantifiers": "Force balance is imposed at every n in Fin m, corresponding to each paper index from 1 through M with a shift of one.",
+      "scope_and_credit": "The static equations use Rodrigues, Kevrekidis and Dobson v2 equations (1) and (10), at pp. 4–5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the threshold contributes zero to the filter. The cases k=0 and k>m+1 cannot meet all antecedents.",
+      "clause": "strict-broken-bond-count",
+      "conclusion": "The counted k in each inequality is the exact break count for the same equilibrium whose Jacobian is being measured.",
+      "definitions": "A bond belongs to that subset precisely when its positive length is strictly larger than the inflection point.",
+      "dependencies": "The threshold is equation (4), and Section III p. 5 specifies the strict inequality in the broken-bond definition.",
+      "hypotheses": "The finite filter uses a strict comparison and its cardinality must equal k. The assumption 1 ≤ k restricts the target to fractured equilibria.",
+      "nonvacuity": "With m=1, d=2 and zero displacements both bonds pass the strict test, so k=2 satisfies the antecedent.",
+      "quantifiers": "For every natural k ≥ 1, the bounds apply when k equals the cardinality of the broken-bond subset of all m+1 bond indices.",
+      "scope_and_credit": "The abstract concerns solutions with k breaks and Section III explicitly restricts the present study to one or more breaks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m=1 the adjacent cases never occur and the single diagonal entry still includes both end-bond curvatures.",
+      "clause": "force-jacobian",
+      "conclusion": "Swapping adjacent indices preserves their shared coefficient, so the real matrix is symmetric and admits the Hermitian witness used for its spectrum.",
+      "definitions": "Differentiating the adjacent forces gives the two negative curvature terms on the diagonal and the shared curvature coefficient with a plus sign at each adjacent position. All other derivatives vanish.",
+      "dependencies": "Equation (1) supplies the force and equation (9) identifies J with its derivative. The matrix entries in Lean reproduce those derivatives.",
+      "hypotheses": "Positive lengths justify differentiating the force. Fixing the endpoints leaves only the free displacements as variables in the derivative.",
+      "nonvacuity": "For every admissible displacement vector the displayed symmetry supplies the witness. Its universal quantification does not exclude any equilibrium.",
+      "quantifiers": "Both matrix indices range over all m free degrees of freedom. The target quantifies over a Hermitian witness for this defined matrix.",
+      "scope_and_credit": "The matrix formula and symmetry are the analytic correspondence for the paper’s J. The formal target uses these entries directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues are excluded. At k=1 the lower bound is zero, and at k=m+1 a count over m indices forces the lower endpoint.",
+      "clause": "positive-spectrum-and-two-bounds",
+      "conclusion": "Lean conjoins k−1 ≤ U and U ≤ k, exactly the two bounds on unstable pairs in the abstract under the linearized spectral correspondence.",
+      "definitions": "U is the number of strictly positive Jacobian eigenvalues with multiplicity. For a positive eigenvalue μ, equation (9) gives the two exponents +√μ and −√μ.",
+      "dependencies": "The finite eigenvalue indexing counts all m eigenvalues with multiplicity. Equation (9) and λ²=μ give the paper’s interpretation of each positive index.",
+      "hypotheses": "The count applies to the same equilibrium and symmetric force Jacobian established above. The strict spectral test admits only μ>0.",
+      "nonvacuity": "The equilibrium m=1, d=2, u=0 realizes k=2 and admits a Hermitian witness, so both inequalities have a physical instance.",
+      "quantifiers": "Every admissible chain with exactly k ≥ 1 breaks is covered, with every Hermitian witness indexing the full spectrum by Fin m.",
+      "scope_and_credit": "Rodrigues, Kevrekidis and Dobson pose both bounds in the v2 abstract. The fixed TrureTuring result proves the positive-spectrum proposition. Branch selection and nonlinear dynamics are separate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a64501c391b01c3ac960cc448a268e977f5fed9aa2abe17d73d6e36021952362",
+  "repository": "lean4human/L4H-20261209-175345-F066-LennardJonesChainBreakInstabilityCount",
+  "reviewer_operation": "site-review-tQkb2GCxvYfOffpcaGKdxaFyo0kaUTk4YD-aiAxh6yk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover every model hypothesis and both inequalities in the v2 abstract under the definitions in Sections II and III. They trace the steady-state system and the force Jacobian to equations (1), (9) and (10), and the strict broken-bond threshold to equation (4) and page 5. They also connect the counted spectrum with equation (9), account for the Hermitian witness by symmetry, and distinguish the branch-transition question and the two future-work extensions.",
+  "source_digest": "c2b297cc8d84eba7fd85a45b4ec67400461b29eef1ee7094a8675c3e8ef26757",
+  "target_id": "proposition"
+}
